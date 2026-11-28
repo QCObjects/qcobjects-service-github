@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "lib": [
+      "ES2021",
+      "DOM"
+    ],
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "noImplicitThis": false,
+    "alwaysStrict": false,
+    "strictPropertyInitialization": false,
+    "skipLibCheck": true,
+    "declaration": false,
+    "outDir": "build/test",
+    "rootDir": "spec",
+    "baseUrl": ".",
+    "types": [
+      "node",
+      "jasmine"
+    ],
+    "typeRoots": [
+      "./node_modules/@types"
+    ],
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true
+  },
+  "include": [
+    "spec/**/*"
+  ],
+  "exclude": [
+    "**/*.js",
+    "node_modules",
+    "node_modules/**/*",
+    "public",
+    "src"
+  ]
+}
