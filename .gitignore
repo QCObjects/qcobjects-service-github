@@ -36,6 +36,9 @@ jspm_packages/
 # TypeScript cache
 *.tsbuildinfo
 
+# Compiled JS
+src/**/*.js
+
 # Optional npm cache directory
 .npm
 
