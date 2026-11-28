@@ -5,7 +5,7 @@ QCObjects service package for GitHub API integration. Provides frontend `JSONSer
 ## Installation
 
 ```bash
-npm i --save-dev qcobjects-service-github
+npm i --save-dev @qcobjects/qcobjects-service-github
 ```
 
 ## Usage
