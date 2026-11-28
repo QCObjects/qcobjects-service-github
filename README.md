@@ -111,7 +111,6 @@ following the same patterns as qcobjects-service-github.
 ├── tsconfig.json             # CJS compile config
 ├── tsconfig.d.json           # Type declarations config (outFile: public/types/index.d.ts)
 ├── tsconfig.jasmine.json     # Test compile config
-├── build-esbuild.js          # ESM + browser bundler (canonical QCObjects build-esbuild pattern)
 ├── .eslintrc.json            # ESLint config
 ├── .eslintignore
 ├── .gitignore
@@ -138,7 +137,7 @@ following the same patterns as qcobjects-service-github.
     "build": "npm run build:ts-types && npm run build:ts && npm run build:browser",
     "build:ts-types": "qcobjects build:ts tsconfig.d.json",
     "build:ts": "npm test && qcobjects build:ts tsconfig.json",
-    "build:browser": "node ./build-esbuild.js",
+    "build:browser": "qcobjects build:frontend-service tsconfig.json",
     "test": "(npm run lint && npm run test:jasmine)",
     "lint": "(npx -y eslint src/**/*.ts --fix )",
     "test:jasmine": "npm run test:ts-types && npx ts-node -r tsconfig-paths/register --project ./tsconfig.jasmine.json ./node_modules/jasmine/bin/jasmine.js build/test/testsSpec.js",
