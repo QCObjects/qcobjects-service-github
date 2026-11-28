@@ -5,7 +5,7 @@ QCObjects service package for GitHub API integration. Provides frontend `JSONSer
 ## Installation
 
 ```bash
-npm i --save-dev @qcobjects/qcobjects-service-github
+npm i @qcobjects/qcobjects-service-github
 ```
 
 ## Usage
@@ -13,10 +13,12 @@ npm i --save-dev @qcobjects/qcobjects-service-github
 ### Import services
 
 ```typescript
-import { GitHubService, GitHubTagService, QCObjectsVersionService, QCObjectsStarsForksService } from "qcobjects-service-github";
+import { GitHubService, GitHubTagService, QCObjectsVersionService, QCObjectsStarsForksService } from "@qcobjects/qcobjects-service-github";
 ```
 
 Importing the module automatically registers the classes with QCObjects' `Package()` system, making them available via `ClassFactory()` at runtime.
+
+The package exposes its ESM module through the `exports` map for browser bundlers. `qcobjects` is a peer dependency: it stays external in this package and is bundled by the consuming application.
 
 ### Available services
 
@@ -31,7 +33,7 @@ Importing the module automatically registers the classes with QCObjects' `Packag
 
 ```typescript
 import { CONFIG, Service } from "qcobjects";
-import { GitHubService } from "qcobjects-service-github";
+import { GitHubService } from "@qcobjects/qcobjects-service-github";
 
 // The service is auto-registered via Package()
 // Use it in your controllers or components:
