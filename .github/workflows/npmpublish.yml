@@ -41,9 +41,9 @@ jobs:
       - name: Publish to npm
         run: |
           if [[ "${{ github.ref }}" == *-beta ]]; then
-            npm publish --tag beta
+            npm publish --tag beta --access public
           elif [[ "${{ github.ref }}" == *-lts ]]; then
-            npm publish --tag lts
+            npm publish --tag lts --access public
           else
-            npm publish
+            npm publish --access public
           fi
