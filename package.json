@@ -4,9 +4,16 @@
   "description": "QCObjects service package for GitHub API integration",
   "main": "public/cjs/index.cjs",
   "module": "public/esm/index.mjs",
-  "browser": "public/browser/index.js",
   "type": "commonjs",
   "types": "public/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./public/types/index.d.ts",
+      "import": "./public/esm/index.mjs",
+      "require": "./public/cjs/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "build": "npm run build:ts-types && npm run build:ts && npm run build:browser",
     "build:ts-types": "qcobjects build:ts tsconfig.d.json",
