@@ -91,6 +91,133 @@ npm run v-major
 - npm >= 10
 - qcobjects >= 2.7.0 < 3.0.0 (peer dependency)
 
+## Scaffold a New Frontend Service Package
+
+This package is designed to be a **template** for creating new QCObjects frontend service packages.
+AI agents can copy this structure to scaffold new service packages that wrap external APIs.
+
+### Scaffold Prompt (copy-paste for agents)
+
+```markdown
+# Scaffold a QCObjects Frontend Service Package
+
+Goal: Create a new npm package that wraps a frontend-facing API as QCObjects Service/JSONService classes,
+following the same patterns as qcobjects-service-github.
+
+## Required file structure
+
+<package-name>/
+├── package.json              # Canonical QCObjects build scripts
+├── tsconfig.json             # CJS compile config
+├── tsconfig.d.json           # Type declarations config (outFile: public/types/index.d.ts)
+├── tsconfig.jasmine.json     # Test compile config
+├── build-esbuild.js          # ESM + browser bundler (canonical QCObjects build-esbuild pattern)
+├── .eslintrc.json            # ESLint config
+├── .eslintignore
+├── .gitignore
+├── jasmine.json              # Jasmine config
+├── README.md                 # This file + Agent Scaffolding section
+├── src/
+│   ├── index.ts              # Entry point: export all classes
+│   └── ts/
+│       └── org.qcobjects.services.<name>.ts   # Source: exported service classes
+├── spec/
+│   └── testsSpec.ts          # Jasmine tests (test class instantiation, properties, CORS headers)
+└── public/                   # Build output (gitignored)
+    ├── cjs/index.cjs         # CommonJS bundle
+    ├── esm/index.mjs         # ESM bundle
+    ├── browser/index.js      # Browser IIFE bundle
+    └── types/index.d.ts      # Type declarations
+```
+
+### Required package.json scripts (canonical QCObjects commands)
+
+```json
+{
+  "scripts": {
+    "build": "npm run build:ts-types && npm run build:ts && npm run build:browser",
+    "build:ts-types": "qcobjects build:ts tsconfig.d.json",
+    "build:ts": "npm test && qcobjects build:ts tsconfig.json",
+    "build:browser": "node ./build-esbuild.js",
+    "test": "(npm run lint && npm run test:jasmine)",
+    "lint": "(npx -y eslint src/**/*.ts --fix )",
+    "test:jasmine": "npm run test:ts-types && npx ts-node -r tsconfig-paths/register --project ./tsconfig.jasmine.json ./node_modules/jasmine/bin/jasmine.js build/test/testsSpec.js",
+    "test:ts-types": "qcobjects build:ts tsconfig.jasmine.json",
+    "preversion": "npm cache verify && npm test",
+    "postversion": "git push && git push --tags",
+    "v-patch": "qcobjects v-patch",
+    "v-minor": "qcobjects v-minor",
+    "v-major": "qcobjects v-major"
+  },
+  "peerDependencies": {
+    "qcobjects": ">=2.7.0 <3.0.0"
+  },
+  "devDependencies": {
+    "qcobjects": ">=2.7.0 <3.0.0",
+    "typescript": "^5.7.2"
+  }
+}
+```
+
+### Source class pattern
+
+```typescript
+export class MyService extends JSONService {
+  name = "myservice";
+  external = true;
+  cached = false;
+  method = "GET";
+  headers = { "Content-Type": "application/json", "charset": "utf-8" };
+  url = "https://api.example.com/endpoint";
+  withCredentials = false;
+
+  constructor() {
+    super();
+    delete this.headers.charset; // CORS-safe: remove charset for external APIs
+  }
+
+  done({ request, service }: StandardResponse) {
+    // parse service.template, set this.body, call super.done()
+  }
+}
+
+Package("com.qcobjects.services.<name>", [
+  MyService,
+  // ... other exported classes
+]);
+```
+
+### Key rules
+
+1. **Always export the class** (`export class MyService`) so it can be imported by app templates
+2. **Always register via `Package()`** so `ClassFactory()` works at runtime
+3. **Always `delete this.headers.charset`** in the constructor for external API calls (avoids CORS preflight failures)
+4. **Always extend `JSONService`** for JSON APIs or `Service` for other response types
+5. **Always set `external = true`** for cross-origin APIs
+6. **Always include Jasmine tests** covering: class extends correct base, name, external, cached, method, url, charset absent, Package registration
+7. **Use `qcobjects build:ts tsconfig.json`** (not `node ./transpile.js`) for TypeScript compilation
+8. **Use `node ./build-esbuild.js`** for CJS/ESM/browser bundles
+9. **Peer dependency**: `"qcobjects": ">=2.7.0 <3.0.0"` — never bundle qcobjects
+10. **Never commit `public/` or `build/`** — add to `.gitignore`
+
+### CI/CD
+
+Use the GitHub Actions workflows from `.github/workflows/`:
+- `ci.yml`: lint, test, build on push/PR
+- `npmpublish.yml`: OIDC-based npm publish on version tags (`v*.*.*`)
+- `main-pr-source.yml`: PRs to `main` must come from `development`
+- `open-pr-to-development.yml`: auto-create PRs from feature branches
+
+### Publishing
+
+```bash
+npm version patch   # or minor/major
+git push origin main
+git push origin v1.0.1   # CI handles OIDC npm publish
+```
+
+---
+
 ## License
 
 MIT
