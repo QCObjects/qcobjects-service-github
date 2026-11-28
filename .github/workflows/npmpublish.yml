@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+          registry-url: 'https://registry.npmjs.org/'
       - run: npm i --legacy-peer-deps
       - run: npm run build
       - run: npm test
@@ -34,6 +35,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+          registry-url: 'https://registry.npmjs.org/'
       - name: Upgrade npm for OIDC support (requires >=11.5.1)
         run: npm install -g npm@latest
       - run: npm i --legacy-peer-deps
