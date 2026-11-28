@@ -1,6 +1,6 @@
 {
   "name": "@qcobjects/qcobjects-service-github",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "QCObjects service package for GitHub API integration",
   "main": "public/cjs/index.cjs",
   "module": "public/esm/index.mjs",
