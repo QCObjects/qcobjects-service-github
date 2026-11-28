@@ -1,6 +1,6 @@
 "use strict";
 import { Package, JSONService, Service, logger } from "qcobjects";
-import { GitHubService, GitHubTagService, QCObjectsVersionService, QCObjectsStarsForksService } from "../src/ts/org.qcobjects.services.github";
+import { GitHubService, GitHubTagService, QCObjectsVersionService, QCObjectsStarsForksService } from "../../src/ts/org.qcobjects.services.github";
 
 describe("QCObjects GitHub Services", () => {
 
