@@ -202,11 +202,25 @@ Package("com.qcobjects.services.<name>", [
 
 ### CI/CD
 
-Use the GitHub Actions workflows from `.github/workflows/`:
-- `ci.yml`: lint, test, build on push/PR
-- `npmpublish.yml`: OIDC-based npm publish on version tags (`v*.*.*`)
-- `main-pr-source.yml`: PRs to `main` must come from `development`
-- `open-pr-to-development.yml`: auto-create PRs from feature branches
+This package uses GitHub Actions for CI/CD. All workflows live in `.github/workflows/`:
+
+| Workflow | Trigger | Purpose |
+|----------|---------|---------|
+| `ci.yml` | push/PR to `main`, `development` | Lint, test, and build the package |
+| `npmpublish.yml` | push tags matching `v*.*.*` | OIDC-based publish to npm |
+| `main-pr-source.yml` | PR to `main` | Enforce PRs come from `development` |
+| `open-pr-to-development.yml` | push to `feature/*`, `fix/*`, `bugfix/*` | Auto-create PRs to `development` |
+
+#### OIDC Publishing
+
+The npm publish step uses GitHub Actions OIDC (no `NPM_TOKEN` secret required):
+
+1. Tag a release: `git tag -a v1.0.2 -m "Release 1.0.2"`
+2. Push the tag: `git push origin v1.0.2`
+3. GitHub Actions runs `npm publish` using OIDC trust with npmjs.org
+4. The package is published under `@qcobjects/qcobjects-service-github`
+
+**Prerequisite:** The `npmjs.org` org (`@qcobjects`) must have OIDC trust configured for `https://token.actions.githubusercontent.com` with subject `repo:QCObjects/qcobjects-service-github:*`.
 
 ### Publishing
 
