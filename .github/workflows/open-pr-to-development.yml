@@ -1,4 +1,4 @@
-# When you push to feature/*, fix/*, or bugfix/*, open a PR into master if none exists yet.
+# When you push to feature/*, fix/*, or bugfix/*, open a PR into development if none exists yet.
 # Runs entirely on GitHub Actions (no local GitHub CLI required).
 #
 # REQUIRED — or POST /pulls returns 403 "not permitted to create or approve pull requests":
@@ -6,7 +6,7 @@
 #   - Select "Read and write permissions"
 #   - Enable "Allow GitHub Actions to create and approve pull requests"
 #   Orgs: enable the same policy at the organization level first, then the repo checkbox unlocks.
-name: Open PR to master
+name: Open PR to development
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
               owner,
               repo,
               head,
-              base: "master",
+              base: "development",
               state: "open",
               per_page: 100,
             });
@@ -64,7 +64,7 @@ jobs:
               repo,
               title,
               head: branch,
-              base: "master",
+              base: "development",
               body,
             });
             console.log(`Created PR #${created.number}: ${created.html_url}`);
