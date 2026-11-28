@@ -64,7 +64,7 @@
     "install": "^0.13.0",
     "jasmine": "^3.99.0",
     "qcobjects": ">=2.7.0 <3.0.0",
-    "qcobjects-cli": ">=2.7.0 <3.0.0",
+    "qcobjects-cli": ">=2.7.13 <3.0.0",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.7.2",
